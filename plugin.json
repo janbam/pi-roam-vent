@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "janbam.vent",
+	"version": "0.1.0",
+	"title": "Vent",
+	"description": "Agents file what annoys them and move on; dedicated sessions and people work through it later, with every change kept.",
+	"icon": "forum",
+	"requires": ["pi.harness", "pi.sessions", "pi.transcript"]
+}

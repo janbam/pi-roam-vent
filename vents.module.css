@@ -1,0 +1,201 @@
+/* The Vents app: Elanor's tokens only, so themes and contrast settings apply. */
+
+/* Fills the main area, so the list and the vent each scroll on their own. */
+.app {
+	display: flex;
+	flex: 1 1 auto;
+	min-block-size: 0;
+	inline-size: 100%;
+}
+
+.alone,
+.quiet {
+	color: var(--semantic-color-text-secondary);
+}
+
+.alone {
+	padding: var(--semantic-dimension-space-padding-large);
+}
+
+.list {
+	display: flex;
+	flex: 0 0 24rem;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border-inline-end: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	box-sizing: border-box;
+}
+
+.detail {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow-y: auto;
+	padding: var(--semantic-dimension-space-padding-large);
+	box-sizing: border-box;
+}
+
+.detail > * {
+	max-inline-size: 48rem;
+}
+
+/* A phone shows one of the two. */
+.app[data-vents="phone"] .list {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	border: 0;
+}
+
+.tools,
+.draft {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.tools > :first-child,
+.draft > :first-child {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.tools > button,
+.draft > button {
+	flex: none;
+}
+
+.rows,
+.history {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rows {
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	overflow-y: auto;
+}
+
+.row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	inline-size: 100%;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.row:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.row[aria-current] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.row:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.rowText {
+	display: -webkit-box;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.rowFoot {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+/* The name gives way, the time never does. */
+.from {
+	flex: 1 1 0;
+	overflow: hidden;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rowFoot time {
+	flex: none;
+}
+
+.back {
+	align-self: flex-start;
+}
+
+.origin,
+.label {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.words {
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.path {
+	overflow-wrap: anywhere;
+}
+
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-medium) var(--semantic-dimension-space-gap-large);
+}
+
+.choice {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.history {
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.entry {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	padding-inline-start: var(--semantic-dimension-space-padding-medium);
+	border-inline-start: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-secondary);
+}
+
+.diff {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-code-secondary);
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+/* Struck through and underlined as well as tinted: colour alone doesn't say which is which. */
+.diff del {
+	color: var(--semantic-color-text-negative);
+}
+
+.diff ins {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
