@@ -34,9 +34,11 @@ The **Vents** app lists what needs a look, searches, files, edits, comments, sor
 
 ## Development
 
-Pi Roam isn't on npm yet: `pnpm-workspace.yaml` points at this machine's installed copy (adjust the paths after an update). Use the Pi's own Node:
+Use Node 26.15.1 or newer and Chrome or Chromium (`CHROMIUM_BIN` can name its executable). On Roam 1.12.0, give the SDK a virtual store outside this checkout: the plugin loader otherwise rejects some SDK contract imports.
 
 ```sh
-export PATH=~/.local/share/pi/install/pi-roam/<version>/node/bin:$PATH
-pnpm install && pnpm run format && pnpm run check && pnpm test && pnpm run test:page
+pnpm install --ignore-scripts --frozen-lockfile --config.virtual-store-dir="$(mktemp -d)"
+pnpm run check
+pnpm test
+pnpm run test:page
 ```

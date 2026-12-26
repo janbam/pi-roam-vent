@@ -1,6 +1,0 @@
-overrides:
-  "@earendil-works/pi-roam": "link:/home/jan/.local/share/pi/install/pi-roam/202612211633/node_modules/@earendil-works/pi-roam"
-  "@earendil-works/elanor-react": "link:/home/jan/.local/share/pi/install/pi-roam/202612211633/node_modules/@earendil-works/elanor-react"
-  "@types/react": "link:/home/jan/.local/share/pi/install/pi-roam/202612211633/node_modules/@types/react"
-  "react": "link:/home/jan/.local/share/pi/install/pi-roam/202612211633/node_modules/react"
-  "react-dom": "link:/home/jan/.local/share/pi/install/pi-roam/202612211633/node_modules/react-dom"
